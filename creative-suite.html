@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Suite Pro - Sora2 Content Generator</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sukhumvit Set', 'Kanit', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: var(--secondary);
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-button:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .tab-button.active {
+            background: var(--accent);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .hashtags {
+            color: var(--accent);
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .copy-btn {
+            background: var(--accent);
+            margin-left: 10px;
+        }
+        
+        .result-box {
+            background: #f0f4ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .prompt-example {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark);
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Creative Suite Pro</h1>
+            <p class="tagline">เครื่องมือครีเอทีฟครบวงจรสำหรับการสร้างคอนเทนต์ด้วย Sora2</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" data-tab="captions">แคปชั่นหยุดนิ้ว</button>
+            <button class="tab-button" data-tab="prompts">Sora2 Prompts</button>
+            <button class="tab-button" data-tab="scripts">บทพากย์วิดีโอ</button>
+        </div>
+        
+        <!-- Tab 1: Captions -->
+        <div id="captions" class="tab-content active">
+            <h2 class="section-title">สร้างแคปชั่นหยุดนิ้วคนดูทันที</h2>
+            
+            <div class="card">
+                <h3>แนวทางที่ 1: สร้างความประหลาดใจ</h3>
+                <p>"คุณจะไม่เชื่อสิ่งที่เกิดขึ้นต่อไป... สิ่งนี้เปลี่ยนชีวิตหลายคนไปแล้ว!"</p>
+                <div class="hashtags">#ชีวิตดีขึ้น #สิ่งที่คุณไม่รู้ #เปลี่ยนชีวิต</div>
+            </div>
+            
+            <div class="card">
+                <h3>แนวทางที่ 2: ใช้คำถามเร้าความสนใจ</h3>
+                <p>"เคยสงสัยไหมว่าทำไมบางคนถึงรวยเร็วมาก? นี่คือความลับที่ไม่มีใครบอกคุณ!"</p>
+                <div class="hashtags">#ความลับ #รวยเร็ว #เคล็ดลับ</div>
+            </div>
+            
+            <div class="card">
+                <h3>แนวทางที่ 3: กระตุ้นอารมณ์</h3>
+                <p>"น้ำตาไหลเมื่อได้เห็นสิ่งนี้... ความรักแท้ที่ไม่เคยเปลี่ยนแปลง"</p>
+                <div class="hashtags">#ความรักแท้ #ซึ้งใจ #เรื่องราวดีๆ</div>
+            </div>
+            
+            <div class="card">
+                <h3>แนวทางที่ 4: แนวฮาและสร้างสรรค์</h3>
+                <p>"เมื่อแมวของฉันลองทำสิ่งนี้... ผลลัพธ์ทำให้ฉันตกใจมาก!"</p>
+                <div class="hashtags">#ตลก #สัตว์น่ารัก #เรื่องฮา</div>
+            </div>
+            
+            <div class="card">
+                <h3>แนวทางที่ 5: ให้ข้อมูลใหม่ล่าสุด</h3>
+                <p>"เพิ่งค้นพบ! เทคนิคใหม่ที่ทำให้งานคุณง่ายขึ้น 10 เท่าใน 5 นาที"</p>
+                <div class="hashtags">#เทคนิคใหม่ #งานง่ายขึ้น #ชีวิตง่ายๆ</div>
+            </div>
+            
+            <h3 style="margin-top: 30px;">สร้างแคปชั่นแบบกำหนดเอง</h3>
+            <input type="text" id="customTopic" placeholder="หัวข้อที่คุณต้องการสร้างแคปชั่น">
+            <button onclick="generateCustomCaption()">สร้างแคปชั่น</button>
+            
+            <div id="customCaptionResult" class="result-box" style="display: none;">
+                <!-- ผลลัพธ์จะแสดงที่นี่ -->
+            </div>
+        </div>
+        
+        <!-- Tab 2: Prompts -->
+        <div id="prompts" class="tab-content">
+            <h2 class="section-title">สร้าง Prompt สำหรับ Sora2</h2>
+            <p>Prompt ต่อไปนี้ถูกออกแบบมาเพื่อให้ตัวละครมีลักษณะคงที่ตลอดทั้งสองฉาก</p>
+            
+            <div class="prompt-example">
+                <h3>ตัวอย่าง Prompt ฉากต่อเนื่อง</h3>
+                <p><strong>ฉากที่ 1:</strong> นางแบบสาวเอเชียอายุ 25 ปี ผมยาวสีดำ ใส่ชุดกระโปรงสีฟ้า ยืนอยู่ริมทะเลตอนพระอาทิตย์ตกดิน หัวเราะอย่างมีความสุข</p>
+                <p><strong>ฉากที่ 2:</strong> นางแบบคนเดียวกันในชุดเดิม ยืนอยู่บนดาดฟ้ารีสอร์ทตอนกลางคืน มองดูดวงดาวบนฟ้า ด้วยรอยยิ้มอันอ่อนโยน</p>
+                <p><strong>รายละเอียดการล็อค:</strong> [ล็อค: ใบหน้า-ทรงหน้าเอเชีย จมูกโด่ง ตาสองชั้น, หุ่น-สูง 165 ซม. เอวคอด, เสื้อผ้า-ชุดกระโปรงสีฟ้า]</p>
+            </div>
+            
+            <h3>สร้าง Prompt ของคุณเอง</h3>
+            <input type="text" id="characterDesc" placeholder="รายละเอียดตัวละคร (เพศ, อายุ, ลักษณะ)">
+            <input type="text" id="scene1Desc" placeholder="ฉากที่ 1">
+            <input type="text" id="scene2Desc" placeholder="ฉากที่ 2">
+            <button onclick="generatePrompt()">สร้าง Prompt</button>
+            
+            <div id="promptResult" class="result-box" style="display: none;">
+                <!-- ผลลัพธ์จะแสดงที่นี่ -->
+            </div>
+        </div>
+        
+        <!-- Tab 3: Scripts -->
+        <div id="scripts" class="tab-content">
+            <h2 class="section-title">สร้างบทพากย์วิดีโอ (35-50 วินาที)</h2>
+            
+            <div class="card">
+                <h3>บทพากย์แนวประทับใจ</h3>
+                <p>"บางครั้งชีวิตก็สอนเราด้วยวิธีที่เราไม่เคยคาดคิด... วันที่ฝนตกหนักที่สุดในชีวิต กลับเป็นวันที่ฉันพบความหมายที่แท้จริงของคำว่า 'ครอบครัว' การได้อยู่ด้วยกันในยามยาก ไม่มีสิ่งไหนจะแทนที่ได้ ถึงแม้โลกภายนอกจะโหดร้ายแค่ไหน แต่ภายในบ้านหลังเล็กๆ หลังนี้ เรามีกันและกัน และนั่นก็เพียงพอแล้วสำหรับชีวิต..."</p>
+                <button class="copy-btn" onclick="copyScript(this)">คัดลอกบท</button>
+            </div>
+            
+            <div class="card">
+                <h3>บทพากย์แนวสร้างแรงบันดาลใจ</h3>
+                <p>"อย่าให้คำพูดของคนอื่นมาทำให้คุณหยุดเดิน! จำไว้เสมอว่า ทุกความสำเร็จที่ยิ่งใหญ่ ล้วนเริ่มต้นจากความฝันเล็กๆ ความพยายามวันนี้ คือรากฐานของความสำเร็จในวันพรุ่งนี้ ไม่มีใครเกิดมาเก่งในวันเดียว แต่ทุกคนสามารถเก่งได้ หากไม่ยอมแพ้ จงเดินหน้าต่อไป แม้จะมีอุปสรรคมากมาย เพราะเส้นชัยอยู่ไม่ไกลแล้ว..."</p>
+                <button class="copy-btn" onclick="copyScript(this)">คัดลอกบท</button>
+            </div>
+            
+            <div class="card">
+                <h3>บทพากย์แนวตลกขบขัน</h3>
+                <p>"โอ้โห! คุณจะไม่เชื่อว่าวันนี้เกิดอะไรขึ้นกับฉันบ้าง ตื่นเช้ามากระทืบเท้าลงบนของเล่นลูก บีบยาสีฟันจนหมดหลอด วิ่งไปทำงานสายเพราะรถติด แล้วพอถึงที่ทำงานก็พบว่า... วันนี้เป็นวันเสาร์! นี่แหละชีวิตมนุษย์เงินเดือน ผู้ที่คิดว่าตัวเองยุ่งตลอดเวลา แต่จริงๆ แล้วอาจจะแค่จัดการเวลาไม่เป็นเท่านั้นเอง ฮ่าๆ!"</p>
+                <button class="copy-btn" onclick="copyScript(this)">คัดลอกบท</button>
+            </div>
+            
+            <h3 style="margin-top: 30px;">สร้างบทพากย์แบบกำหนดเอง</h3>
+            <select id="scriptTone">
+                <option value="inspirational">สร้างแรงบันดาลใจ</option>
+                <option value="emotional">ประทับใจ</option>
+                <option value="funny">ตลกขบขัน</option>
+                <option value="dramatic">ดราม่า</option>
+            </select>
+            <input type="text" id="scriptTopic" placeholder="หัวข้อบทพากย์">
+            <button onclick="generateCustomScript()">สร้างบทพากย์</button>
+            
+            <div id="scriptResult" class="result-box" style="display: none;">
+                <!-- ผลลัพธ์จะแสดงที่นี่ -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>Creative Suite Pro - เครื่องมือครีเอทีฟสำหรับมืออาชีพ</p>
+            <p>© 2023 All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script>
+        // ฟังก์ชันเปลี่ยนแท็บ
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                // ลบ class active จากปุ่มและเนื้อหาแท็บทั้งหมด
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                
+                // เพิ่ม class active ให้ปุ่มและเนื้อหาแท็บที่คลิก
+                button.classList.add('active');
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // ฟังก์ชันสร้างแคปชั่นแบบกำหนดเอง
+        function generateCustomCaption() {
+            const topic = document.getElementById('customTopic').value;
+            if (!topic) {
+                alert('กรุณากรอกหัวข้อที่ต้องการสร้างแคปชั่น');
+                return;
+            }
+            
+            const captions = [
+                `คุณรู้หรือไม่? "${topic}" สามารถเปลี่ยนชีวิตคุณได้ใน 7 วัน! คลิกดูก่อนที่จะสายเกินไป`,
+                `หยุด! ก่อนที่คุณจะทำ "${topic}" ดูสิ่งนี้ซะก่อน มันสำคัญมาก!`,
+                `เปิดเผยความลับเกี่ยวกับ "${topic}" ที่ไม่มีใครเคยบอกคุณมาก่อน!`,
+                `นี่คือสิ่งที่เกิดขึ้นเมื่อฉันลอง "${topic}" เป็นเวลา 30 วัน... ผลลัพธ์น่าทึ่งมาก!`,
+                `คำเตือน: "${topic}" นี้จะทำให้คุณหลงรักมันในวินาทีแรก!`
+            ];
+            
+            const hashtags = [
+                `#${topic.replace(/\s/g, '')} #เคล็ดลับ #ชีวิตดีขึ้น #ต้องลอง`,
+                `#${topic.replace(/\s/g, '')} #สิ่งที่ไม่รู้ #ความลับ #มีประโยชน์`,
+                `#${topic.replace(/\s/g, '')} #ใหม่ #น่าทึ่ง #ต้องดู`,
+                `#${topic.replace(/\s/g, '')} #ทดลอง #ผลลัพธ์ #เปลี่ยนชีวิต`,
+                `#${topic.replace(/\s/g, '')} #น่าลอง #ติดใจ #แนะนำ`
+            ];
+            
+            const randomIndex = Math.floor(Math.random() * captions.length);
+            const resultDiv = document.getElementById('customCaptionResult');
+            resultDiv.innerHTML = `
+                <h4>แคปชั่นของคุณ:</h4>
+                <p>${captions[randomIndex]}</p>
+                <div class="hashtags">${hashtags[randomIndex]}</div>
+                <button class="copy-btn" onclick="copyText('${captions[randomIndex]} ${hashtags[randomIndex]}')">คัดลอกแคปชั่น</button>
+            `;
+            resultDiv.style.display = 'block';
+        }
+        
+        // ฟังก์ชันสร้าง Prompt
+        function generatePrompt() {
+            const character = document.getElementById('characterDesc').value;
+            const scene1 = document.getElementById('scene1Desc').value;
+            const scene2 = document.getElementById('scene2Desc').value;
+            
+            if (!character || !scene1 || !scene2) {
+                alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+                return;
+            }
+            
+            const prompt = `
+                <h4>Prompt สำหรับ Sora2:</h4>
+                <p><strong>ฉากที่ 1:</strong> ${character} ${scene1}</p>
+                <p><strong>ฉากที่ 2:</strong> ${character} ${scene2}</p>
+                <p><strong>รายละเอียดการล็อค:</strong> [ล็อค: ใบหน้า-${character.split(',')[0]}, หุ่น-สัดส่วนตามคำอธิบาย, เสื้อผ้า-ตามฉากแรก]</p>
+                <button class="copy-btn" onclick="copyPrompt()">คัดลอก Prompt</button>
+            `;
+            
+            const resultDiv = document.getElementById('promptResult');
+            resultDiv.innerHTML = prompt;
+            resultDiv.style.display = 'block';
+        }
+        
+        // ฟังก์ชันสร้างบทพากย์แบบกำหนดเอง
+        function generateCustomScript() {
+            const tone = document.getElementById('scriptTone').value;
+            const topic = document.getElementById('scriptTopic').value;
+            
+            if (!topic) {
+                alert('กรุณากรอกหัวข้อบทพากย์');
+                return;
+            }
+            
+            let script = "";
+            
+            if (tone === 'inspirational') {
+                script = `ทุกคนล้วนมีศักยภาพภายในตัว "${topic}" คือกุญแจสำคัญที่จะปลดล็อกความสามารถนั้น ไม่ว่าคุณจะอยู่ที่ไหน หรือมีพื้นฐานอย่างไร จงเชื่อในตัวเองและก้าวเดินไปข้างหน้าอย่างมั่นใจ ความสำเร็จรอคุณอยู่ที่ปลายทาง พร้อมแล้วหรือยังที่จะเริ่มต้นการเดินทางที่ยิ่งใหญ่ไปด้วยกัน?`;
+            } else if (tone === 'emotional') {
+                script = `ชีวิตบางครั้งก็ให้บทเรียนที่เราคาดไม่ถึง "${topic}" สอนให้เรารู้ว่า สิ่งที่มีค่าที่สุดมักจะเป็นสิ่งที่มองไม่เห็นด้วยตา แต่รู้สึกได้ด้วยหัวใจ ไม่มีอะไรในโลกนี้ที่จะแทนที่ความรู้สึกนี้ได้ มันคือของขวัญจากชีวิตที่เราควรเก็บรักษาไว้ตลอดไป`;
+            } else if (tone === 'funny') {
+                script = `คุณจะไม่เชื่อสิ่งที่เกิดขึ้นเมื่อฉันลอง "${topic}" เป็นครั้งแรก! มันช่างน่าขันและน่าประหลาดใจสุดๆ ฉันคิดว่ามันจะเป็นเรื่องยาก แต่กลับกลายเป็นว่า... เอ่อ ดีนะที่ไม่มีใครเห็นตอนที่ฉันทำมันครั้งแรก ไม่งั้นคงอายแย่! แต่ตอนนี้ฉันกลายเป็นมืออาชีพไปแล้วนะ ฮ่าๆ!`;
+            } else if (tone === 'dramatic') {
+                script = `ในวินาทีที่ฉันตัดสินใจ "${topic}" ทุกอย่างรอบตัวเปลี่ยนไปอย่างสิ้นเชิง มันคือจุดเปลี่ยนที่ฉันไม่เคยคาดคิดมาก่อน ความท้าทายและอุปสรรคมากมายรออยู่ข้างหน้า แต่ฉันจะไม่ยอมแพ้ เพราะบางครั้งชีวิตก็ต้องการการตัดสินใจที่กล้าหาญ เพื่อนำไปสู่การเปลี่ยนแปลงที่ยิ่งใหญ่`;
+            }
+            
+            const resultDiv = document.getElementById('scriptResult');
+            resultDiv.innerHTML = `
+                <h4>บทพากย์แนว${document.getElementById('scriptTone').options[document.getElementById('scriptTone').selectedIndex].text}:</h4>
+                <p>${script}</p>
+                <button class="copy-btn" onclick="copyText('${script}')">คัดลอกบทพากย์</button>
+            `;
+            resultDiv.style.display = 'block';
+        }
+        
+        // ฟังก์ชันคัดลอกบท
+        function copyScript(button) {
+            const script = button.parentElement.querySelector('p').innerText;
+            copyText(script);
+        }
+        
+        // ฟังก์ชันคัดลอกข้อความทั่วไป
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('คัดลอกข้อความเรียบร้อยแล้ว!');
+            });
+        }
+        
+        // ฟังก์ชันคัดลอก Prompt
+        function copyPrompt() {
+            const promptText = document.getElementById('promptResult').innerText;
+            copyText(promptText);
+        }
+    </script>
+</body>
+</html>
